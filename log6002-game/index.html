@@ -228,7 +228,9 @@ td.n{font:600 18px Prompt,sans-serif;width:40px;padding-top:12px}
 <div class="acts"><a class="btn line" id="go2" href="#s7" target="_blank" rel="noopener">ส่งใบงานเข้าไลน์ OA</a><button class="ghost" type="button" id="cp2">คัดลอกใบงาน</button></div>
 </div></section>
 
-<footer style="padding:22px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px"><div class="wrap">LOG6002 เศรษฐศาสตร์ธุรกิจเพื่อการจัดการโลจิสติกส์และโซ่อุปทาน บทที่ 6 การแข่งขัน โครงสร้างตลาด และพฤติกรรมเชิงกลยุทธ์</div></footer>
+<footer style="padding:22px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px"><div class="wrap">LOG6002 เศรษฐศาสตร์ธุรกิจเพื่อการจัดการโลจิสติกส์และโซ่อุปทาน บทที่ 6 การแข่งขัน โครงสร้างตลาด และพฤติกรรมเชิงกลยุทธ์
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button type="button" id="wipe" style="font:500 14px 'IBM Plex Sans Thai',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid #d43b3b;background:transparent;color:#d43b3b;cursor:pointer">ล้างข้อมูลในเครื่องนี้</button><span id="wipest"></span></div>
+<p style="margin:8px 0 0">ใช้เมื่อเครื่องนี้เคยเล่นหรือทดสอบมาก่อน ข้อมูลทีม ราคาที่ส่ง ผลรายรอบ และใบงานจะถูกลบจากเครื่องนี้ ข้อความที่ส่งเข้าไลน์แล้วไม่หายไป</p></div></footer>
 
 <script>
 {
@@ -339,6 +341,11 @@ function updMemo(){const m=memo();$('go2').href=OA+encodeURIComponent(m);$('mw')
 $('go2').addEventListener('click',updMemo);$('cp2').onclick=()=>copy(memo(),$('cp2'));
 updMemo();
 }
+
+{let armed=0,tm;const w=document.getElementById('wipe'),st=document.getElementById('wipest');
+w.onclick=()=>{if(!armed){armed=1;w.textContent='กดอีกครั้งเพื่อยืนยันการล้าง';st.textContent='';clearTimeout(tm);tm=setTimeout(()=>{armed=0;w.textContent='ล้างข้อมูลในเครื่องนี้'},5000);return}
+try{Object.keys(localStorage).filter(k=>k.startsWith('sw_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+location.hash='';location.reload()}}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
