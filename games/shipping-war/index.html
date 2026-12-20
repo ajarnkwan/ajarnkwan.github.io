@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สงครามค่าส่ง คู่มือบริษัทขนส่ง</title>
+<meta name="claude:search" content="คู่มือผู้เล่นเกมจำลองตลาดขนส่งพัสดุ เส้นทางกรุงเทพฯ ถึงเชียงใหม่ เรียงเป็นขั้นตอน เริ่มจากลงทะเบียนทีมและส่งรายชื่อสมาชิกเข้าไลน์ OA แล้วอ่านสถานการณ์ ข้อมูลตลาด กติกา ส่งค่าส่ง 80 หรือ 60 บาทในแต่ละรอบ บันทึกผล และส่งใบงานท้ายเกม คล้ายเกมนักโทษในห้องเรียนเศรษฐศาสตร์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#0e1730,#e9edff);--mut:light-dark(#4a5578,#a9b3d6);--blue:light-dark(#2340c8,#3f5dff);--blue2:light-dark(#1a2f96,#2a44d6);--org:#ff6b1a;--line:light-dark(#d8def0,#26305a);--card:light-dark(#f4f6fd,#121a3a);--ok:#06c755}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,6vw,32px)}h3{font-size:19px;margin:18px 0 6px}
+p{margin:8px 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:30px 0 34px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.step b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px/44px Prompt,sans-serif;text-align:center}
+.lead{color:var(--mut)}
+button,.btn{font:600 17px Prompt,sans-serif;border:0;border-radius:12px;min-height:48px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.line{background:var(--ok);color:#fff}.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+input,select,textarea{font:16px "IBM Plex Sans Thai",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-weight:500}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.msg{border-radius:10px;padding:10px 14px;font-weight:600;margin-top:10px}.msg:empty{display:none}
+.msg.warn{background:#fff1e8;color:#8a3200}.msg.good{background:#e6f9ee;color:#035c2a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:22px 0 18px}
+.hero h1{font-size:clamp(34px,9vw,50px)}
+.hero p{color:#dfe5ff;max-width:34em}
+.tag{display:inline-block;background:#fff;color:var(--blue2);font:600 14px Prompt,sans-serif;padding:3px 12px;border-radius:99px;margin-bottom:10px}
+.route{display:block;width:100%;height:auto;margin-top:8px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none}
+nav.steps a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:99px;padding:6px 12px;font:600 14px Prompt,sans-serif;min-height:40px}
+nav.steps a i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+nav.steps a.done i{background:var(--ok)}
+</style>
+<header class="hero"><div class="wrap">
+<span class="tag" id="ctag">เกมในห้องเรียน</span>
+<h1>สงครามค่าส่ง</h1>
+<p>ทำตามขั้นที่ 1 ถึง 7 จากบนลงล่าง ทุกขั้นใช้เวลาไม่นาน</p>
+<svg class="route" viewBox="0 0 800 120" role="img" aria-label="เส้นทางขนส่งจากกรุงเทพฯ ไปเชียงใหม่ มีรถบรรทุก 4 คันแข่งกัน">
+<path d="M40 96 C 200 96, 230 30, 400 46 S 640 22, 760 22" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+<circle cx="40" cy="96" r="11" fill="#fff"/><circle cx="760" cy="22" r="11" fill="#ff6b1a"/>
+<text x="58" y="118" fill="#fff" font-family="Prompt" font-size="17">กรุงเทพฯ</text>
+<text x="650" y="56" fill="#fff" font-family="Prompt" font-size="17">เชียงใหม่</text>
+<g id="trucks"></g>
+</svg>
+</div></header>
+<nav class="steps" aria-label="ขั้นตอน"><div class="wrap" id="nav"></div><div class="wrap connbar" id="connbar"></div></nav>
+
+<style>
+.mem{display:grid;gap:10px}
+.mrow{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}
+.mrow .no{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:600 16px Prompt,sans-serif}
+.mrow .no button{min-height:40px;padding:4px 12px;font-size:14px;background:transparent;color:var(--mut);border:1px solid var(--line)}
+.mrow .full{grid-column:1/-1}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roles{display:grid;gap:6px;margin:10px 0 4px;padding:0;list-style:none;font-size:15px}
+.roles b{font-family:Prompt,sans-serif;color:var(--blue)}
+</style>
+<section id="s1"><div class="wrap">
+<div class="step"><b>1</b><h2>ลงทะเบียนทีม</h2></div>
+<div class="conn" id="conn1"></div>
+<p class="lead">กรอกให้ครบ แล้วกดส่งรายชื่อ ทุกทีมต้องส่งก่อนเริ่มเกม</p>
+<div class="row2">
+<label>ตลาด<select id="mk"><option value="">เลือก</option><option value="A">ตลาด A (กลุ่ม 1 ถึง 4)</option><option value="B">ตลาด B (กลุ่ม 5 ถึง 8)</option></select></label>
+<label>กลุ่มที่<select id="gp"><option value="">เลือก</option></select></label>
+</div>
+<label style="margin-top:10px">ชื่อบริษัทขนส่งของทีม<input id="tn" maxlength="24" placeholder="เช่น ส่งไวไปเชียงใหม่"></label>
+<h3>สมาชิก</h3>
+<ul class="roles">
+<li><b>ผู้บริหาร</b> ตัดสินใจค่าส่งครั้งสุดท้าย</li>
+<li><b>นักวิเคราะห์</b> คำนวณปริมาณและกำไรที่คาดว่าจะได้</li>
+<li><b>ผู้แถลงข่าว</b> พูดแทนบริษัท และนำเสนอท้ายเกม</li>
+<li><b>ผู้บันทึก</b> ส่งรายชื่อและส่งราคาจากมือถือของตัวเอง และจดผล</li>
+<li><b>ผู้ตรวจสอบ</b> ตรวจตัวเลข (เฉพาะทีมที่มี 5 คน)</li>
+</ul>
+<div class="mem" id="mem"></div>
+<div class="acts"><button class="ghost" type="button" id="addm">เพิ่มสมาชิก</button></div>
+<div class="msg" id="rw"></div>
+<div class="acts"><button class="btn net" type="button" id="rnet">ส่งรายชื่อ</button><a class="btn line" id="rgo" href="#s1" target="_blank" rel="noopener">ส่งรายชื่อเข้าไลน์ OA</a><button class="ghost" type="button" id="rcp">คัดลอกข้อความ</button></div>
+<p class="lead lnote" style="font-size:15px">ไลน์ OA อาจารย์ขวัญ คือ @287votth ถ้าปุ่มเปิดไลน์ไม่ได้ ให้กดคัดลอกข้อความ แล้ววางในแชต OA เอง</p>
+</div></section>
+
+<style>
+.conn{border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 0 10px}
+.conn.on{background:#06c75522;color:light-dark(#035c2a,#7fe0a8)}.conn.off{background:#ff6b1a22;color:light-dark(#8a3500,#ffb98f)}
+.send .conn.on{background:#ffffff;color:#035c2a}.send .conn.off{background:#ffe7d6;color:#8a3500}
+.btn.net{background:var(--blue);color:#fff}.send .btn.net{background:#fff;color:var(--blue2)}
+.btn.net:disabled{opacity:.6}
+</style>
+<style>
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fig{background:var(--card);border-radius:14px;padding:12px 14px}
+.fig .k{font-size:14px;color:var(--mut);line-height:1.35}.fig .v{font:700 26px Prompt,sans-serif;color:var(--blue)}.fig .u{font-size:14px;color:var(--mut)}
+.demand{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;margin-top:10px}
+.demand .bar{height:24px;background:var(--blue);border-radius:6px}.demand .bar.o{background:var(--org)}
+.note{background:var(--card);border-left:5px solid var(--org);padding:10px 14px;border-radius:8px;margin-top:14px}
+</style>
+<section id="s2"><div class="wrap">
+<div class="step"><b>2</b><h2>สถานการณ์</h2></div>
+<p>ทีมของคุณคือบริษัทขนส่งพัสดุ 1 ใน 4 บริษัท บนเส้นทางกรุงเทพฯ ถึงเชียงใหม่ ทุกรอบทุกบริษัทเลือกค่าส่งพร้อมกัน โดยไม่รู้ว่าคู่แข่งเลือกอะไร</p>
+<p><b>เป้าหมาย:</b> มีกำไรสะสมสูงสุดในตลาดของตัวเองเมื่อจบเกม</p>
+<h3>ข้อมูลตลาด (ทุกบริษัทเหมือนกัน)</h3>
+<div class="figs">
+<div class="fig"><div class="k">ค่าส่งที่เลือกได้</div><div class="v">80 หรือ 60</div><div class="u">บาทต่อชิ้น</div></div>
+<div class="fig"><div class="k">ต้นทุนส่วนเพิ่ม (Marginal Cost: MC)</div><div class="v">40</div><div class="u">บาทต่อชิ้น</div></div>
+<div class="fig"><div class="k">ต้นทุนคงที่ (Total Fixed Cost: TFC)</div><div class="v">20,000</div><div class="u">บาทต่อวัน</div></div>
+<div class="fig"><div class="k">กำลังขนส่งสูงสุด (Capacity)</div><div class="v">2,500</div><div class="u">ชิ้นต่อวัน</div></div>
+</div>
+<h3>พัสดุทั้งตลาดต่อวัน</h3>
+<div class="demand">
+<span>ที่ 80 บาท</span><div class="bar" style="width:66.7%"></div><b>4,000 ชิ้น</b>
+<span>ที่ 60 บาท</span><div class="bar o" style="width:100%"></div><b>6,000 ชิ้น</b>
+</div>
+<div class="note">ระหว่างเกมอาจมี <b>ข่าวด่วน</b> ที่เปลี่ยนต้นทุนหรือจำนวนพัสดุ ถ้ามีประกาศบนจอ ให้ใช้ตัวเลขใหม่ตามที่ประกาศ</div>
+</div></section>
+
+<style>
+ol.num{counter-reset:s;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+ol.num li{counter-increment:s;background:var(--card);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+ol.num li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--org);color:#fff;font:600 15px/28px Prompt,sans-serif;text-align:center}
+</style>
+<section id="s3"><div class="wrap">
+<div class="step"><b>3</b><h2>ลูกค้าเลือกบริษัทอย่างไร</h2></div>
+<ol class="num">
+<li>ลูกค้ามี 6,000 ชิ้น ในนี้ <b>4,000 ชิ้นยอมจ่ายได้ถึง 80 บาท</b> อีก <b>2,000 ชิ้นยอมจ่ายได้แค่ 60 บาท</b></li>
+<li>ลูกค้าทุกคนไปหาบริษัทที่ตั้ง 60 บาทก่อน คนที่ยอมจ่ายถึง 80 ได้คิวก่อน บริษัทราคา 60 รับได้ไม่เกินบริษัทละ 2,500 ชิ้น ถ้ามีหลายบริษัท แบ่งเท่า ๆ กัน</li>
+<li>คนที่ยอมจ่ายถึง 80 ที่ยังเหลือ ไปหาบริษัทที่ตั้ง 80 บาท แบ่งเท่า ๆ กัน</li>
+<li>คนที่ยอมจ่ายแค่ 60 ที่ยังเหลือ ไม่ส่งพัสดุ เพราะ 80 บาทแพงเกินไป</li>
+<li>ถ้าทุกบริษัทตั้งราคาเท่ากัน แบ่งลูกค้าของราคานั้นเท่า ๆ กัน 4 บริษัท</li>
+</ol>
+<h3 class="exh">ตัวอย่าง ก: ตั้ง 60 หนึ่งบริษัท ตั้ง 80 สามบริษัท</h3>
+<div class="flw">
+<div class="fx top"><b>ลูกค้า 6,000 ชิ้น</b><div class="two"><span class="g h">ยอมจ่ายถึง 80<br><b>4,000</b></span><span class="g l">ยอมจ่ายแค่ 60<br><b>2,000</b></span></div></div>
+<div class="ar">ไปหาบริษัทราคา 60 ก่อน</div>
+<div class="fx f60"><b>บริษัทราคา 60 รับ 2,500 ชิ้น (เต็ม)</b><small>เป็นคนที่ยอมจ่ายถึง 80 ทั้งหมด</small></div>
+<div class="ar">ลูกค้าที่เหลือ 3,500 ชิ้น</div>
+<div class="two">
+<div class="col"><div class="fx g h">ยอมจ่ายถึง 80 ที่เหลือ<br><b>1,500 ชิ้น</b></div><div class="ar s"></div><div class="fx f80"><b>บริษัทราคา 80 ได้บริษัทละ 500 ชิ้น</b></div></div>
+<div class="col"><div class="fx g l">ยอมจ่ายแค่ 60 ที่เหลือ<br><b>2,000 ชิ้น</b></div><div class="ar s"></div><div class="fx no"><b>ไม่ส่งพัสดุ</b></div></div>
+</div></div>
+<h3 class="exh">ตัวอย่าง ข: ตั้ง 60 สองบริษัท ตั้ง 80 สองบริษัท</h3>
+<div class="flw">
+<div class="fx top"><b>ลูกค้า 6,000 ชิ้น</b><div class="two"><span class="g h">ยอมจ่ายถึง 80<br><b>4,000</b></span><span class="g l">ยอมจ่ายแค่ 60<br><b>2,000</b></span></div></div>
+<div class="ar">ไปหาบริษัทราคา 60 ก่อน</div>
+<div class="fx f60"><b>บริษัทราคา 60 รับรวม 5,000 ชิ้น (บริษัทละ 2,500 เต็ม)</b><small>ยอมจ่ายถึง 80 ทั้ง 4,000 และยอมจ่ายแค่ 60 อีก 1,000</small></div>
+<div class="ar">ลูกค้าที่เหลือ 1,000 ชิ้น</div>
+<div class="two">
+<div class="col"><div class="fx g h">ยอมจ่ายถึง 80 ที่เหลือ<br><b>0 ชิ้น</b></div><div class="ar s"></div><div class="fx f80"><b>บริษัทราคา 80 ได้ 0 ชิ้น</b></div></div>
+<div class="col"><div class="fx g l">ยอมจ่ายแค่ 60 ที่เหลือ<br><b>1,000 ชิ้น</b></div><div class="ar s"></div><div class="fx no"><b>ไม่ส่งพัสดุ เพราะ 80 แพงเกินไป</b></div></div>
+</div></div>
+</div></section>
+
+<style>
+.rules{display:grid;gap:8px;padding:0;margin:10px 0 0;list-style:none}
+.rules li{padding-left:26px;position:relative}.rules li::before{content:"";position:absolute;left:4px;top:.6em;width:12px;height:12px;border-radius:3px;background:var(--org)}
+.exh{font-size:18px;margin:22px 0 10px}
+.flw{display:grid;gap:0;max-width:560px}
+.fx{border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;line-height:1.45;background:var(--bg)}
+.fx small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.fx.top{background:var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fx.top .two{margin-top:8px}
+.col{display:grid;align-content:start}
+.g{border-radius:10px;padding:8px;font-size:15px;text-align:center;line-height:1.4}.g b{font-size:18px}
+.g.h{background:#ff6b1a22;border:2px solid var(--org)}
+.g.l{background:light-dark(#8a94b022,#5d678c33);border:2px solid light-dark(#8a94b0,#5d678c)}
+.fx.f60{border-color:var(--blue)}.fx.f60 b{color:var(--blue)}
+.fx.f80{border-color:var(--org)}
+.fx.no{border-style:dashed;color:var(--mut)}
+.ar{text-align:center;color:var(--mut);font-size:14px;padding:4px 0 6px;position:relative}
+.ar::before{content:"";display:block;width:2px;height:10px;background:var(--mut);margin:0 auto 2px}
+.ar::after{content:"";display:block;width:0;height:0;margin:0 auto;border:6px solid transparent;border-top:9px solid var(--mut);border-bottom:0;margin-top:2px}
+.ar{display:flex;flex-direction:column;align-items:center}
+.ar.s{padding:4px 0}
+</style>
+<section id="s4"><div class="wrap">
+<div class="step"><b>4</b><h2>แต่ละรอบทำอะไร</h2></div>
+<ol class="num">
+<li>คุยในทีม คาดว่าคู่แข่ง 3 บริษัทจะตั้ง 60 บาทกี่บริษัท</li>
+<li>เลือกค่าส่ง แล้วคำนวณปริมาณและกำไรที่คาดว่าจะได้</li>
+<li>ผู้บันทึกไปที่ขั้นที่ 5 กดปุ่ม <b>ส่งราคา</b> ก่อนหมดเวลา</li>
+<li>อาจารย์เปิดผลทุกบริษัทพร้อมกันบนจอ ผู้บันทึกจดผลจริงในขั้นที่ 6 ได้แก่ จำนวนบริษัทอื่นที่ตั้ง 60 และกำไรจริงของทีม</li>
+</ol>
+<h3>รู้ได้อย่างไรว่าส่งถึงอาจารย์</h3>
+<div class="howsend">
+<p><span class="dot on"></span><b>แถบสีเขียว "เชื่อมกับห้องเรียนแล้ว"</b> กดปุ่มสีน้ำเงิน <b>ส่งรายชื่อ</b>, <b>ส่งราคา</b> หรือ <b>ส่งใบงาน</b> ข้อมูลขึ้นจอของอาจารย์ทันที เมื่อส่งสำเร็จจะมีข้อความสีเขียวยืนยัน เช่น "ส่งรอบ 2 แล้ว"</p>
+<p><span class="dot off"></span><b>แถบสีส้ม "ยังไม่ได้เชื่อม" หรือ "ส่งเข้าระบบไม่ได้"</b> ให้สแกน QR บนจอของอาจารย์ใหม่ ถ้ายังไม่ได้ ให้กดปุ่มสีเขียว <b>ส่งเข้าไลน์ OA</b> แทน</p>
+</div>
+<h3>ข้อตกลง</h3>
+<ul class="rules">
+<li>ห้ามคุยข้ามทีม ยกเว้นรอบที่อาจารย์ประกาศว่าแถลงข่าวได้</li>
+<li>ส่งไม่ทันเวลา ใช้ค่าส่งเดิมของรอบก่อน รอบแรกถือว่าตั้ง 80 บาท</li>
+<li>ไม่มีใครรู้ว่าเกมมีกี่รอบ อาจารย์จะประกาศเมื่อจบ</li>
+<li>คะแนนการคำนวณดูจากความถูกต้องตามที่ทีมคาดไว้เอง เดาคู่แข่งผิดแต่คำนวณถูกก็ได้คะแนน</li>
+</ul>
+</div></section>
+
+<style>
+</style>
+<style>
+.howsend{display:grid;gap:8px;margin-top:6px}.howsend p{margin:0;background:var(--card);border-radius:12px;padding:10px 14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}.dot.on{background:#06c755}.dot.off{background:var(--org)}
+.connbar{font:600 13px Prompt,sans-serif;padding:3px 0 7px;display:flex;align-items:center}
+</style>
+<style>
+.send{background:var(--blue);color:#fff}.send .step b{background:#fff;color:var(--blue2)}
+.send input,.send select{border-color:#ffffff55}
+.who{background:#ffffff1f;border-radius:12px;padding:10px 14px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{font:700 30px Prompt,sans-serif;border-radius:14px;border:3px solid #ffffff88;background:transparent;color:#fff;min-height:66px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue2);border-color:#fff}
+.seg button.lo[aria-pressed=true]{background:var(--org);color:#fff;border-color:var(--org)}
+.send .msg.warn{background:#ffffff26;color:#fff}.send .msg.good{background:#ffffff;color:#035c2a}
+.preview{background:#0e1730;color:#fff;border-radius:12px;padding:10px 14px;font-family:Prompt,sans-serif;white-space:pre-wrap;line-height:1.7;font-size:15px}
+</style>
+<section id="s5" class="send"><div class="wrap">
+<div class="step"><b>5</b><h2>ส่งราคารอบนี้</h2></div>
+<div class="who" id="who"></div>
+<div style="display:grid;gap:12px;margin-top:12px">
+<div class="conn" id="conn5"></div>
+<label id="rdl">รอบที่ (ดูจากจอของอาจารย์)<input id="rd" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+<label>คาดว่าคู่แข่งตั้ง 60 บาทกี่บริษัท<select id="pr"><option value="">เลือก</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<div><div style="font-weight:500;margin-bottom:6px">ค่าส่งที่เลือก (บาทต่อชิ้น)</div>
+<div class="seg"><button type="button" id="p80" aria-pressed="false">80</button><button type="button" id="p60" class="lo" aria-pressed="false">60</button></div></div>
+<div class="row2">
+<label>ปริมาณที่คาด (ชิ้น)<input id="eq" type="text" inputmode="numeric" autocomplete="off"></label>
+<label>กำไรที่คาด (บาท)<input id="ep" type="text" autocomplete="off" placeholder="ขาดทุนใส่ - ข้างหน้า"></label>
+</div>
+<div class="preview" id="pv"></div>
+</div>
+<div class="msg warn" id="wn"></div>
+<div class="acts"><button class="btn net" type="button" id="pnet">ส่งราคา</button><a class="btn line" id="go" href="#s5" target="_blank" rel="noopener">ส่งราคาเข้าไลน์ OA</a><button class="ghost" type="button" id="cp" style="color:#fff">คัดลอกข้อความ</button></div>
+</div></section>
+
+<style>
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{font:600 14px Prompt,sans-serif;color:var(--mut)}
+td input{min-height:42px;padding:6px 8px}
+td.n{font:600 18px Prompt,sans-serif;width:40px;padding-top:12px}
+.cum{font:700 22px Prompt,sans-serif;margin-top:12px}
+</style>
+<section id="s6"><div class="wrap">
+<div class="step"><b>6</b><h2>จดผลหลังเปิดผล</h2></div>
+<p class="lead">หลังอาจารย์เปิดผล ดูจอแล้วจด 3 ช่อง: จำนวนบริษัทอื่นที่ตั้ง 60 จริง, กำไรจริงของทีม และเหตุผลที่เลือกราคา ใช้ข้อมูลนี้คาดการณ์คู่แข่งในรอบถัดไป ส่วนช่องที่คาดไว้ ค่าส่ง และกำไรที่คาด ระบบใส่ให้เมื่อส่งราคา ข้อมูลเก็บในมือถือเครื่องนี้เท่านั้น</p>
+<div class="tbl"><table><thead><tr><th>รอบ</th><th>คาดว่าบริษัทอื่นตั้ง 60</th><th>บริษัทอื่นตั้ง 60 จริง</th><th>ค่าส่ง</th><th>กำไรที่คาด</th><th>กำไรจริง</th><th>เหตุผลที่เลือก</th></tr></thead><tbody id="lg"></tbody></table></div>
+<div class="acts"><button class="ghost" type="button" id="addr">เพิ่มรอบ</button></div>
+<div class="cum" id="cum"></div>
+</div></section>
+
+<style>
+.q{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px;display:grid;gap:8px}
+.q p{margin:0}
+#p1{display:grid;gap:6px}
+#p1 div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+#p1 b{font-family:Prompt,sans-serif}
+#p1 .miss{color:#c0392b}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;border-radius:10px;overflow:hidden;background:var(--card);aspect-ratio:3/4;border:2px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;min-height:0;width:30px;height:30px;padding:0;border-radius:50%;background:#0e1730cc;color:#fff;font-size:16px}
+.th span{position:absolute;left:0;right:0;bottom:0;background:#06c755;color:#fff;font:600 13px Prompt,sans-serif;text-align:center;padding:2px}
+.th.fail span{background:#d43b3b}
+.pickb{border:2px dashed var(--blue);color:var(--blue);background:transparent}
+</style>
+<section id="s7"><div class="wrap">
+<div class="step"><b>7</b><h2>ใบงานท้ายเกม</h2></div>
+<p class="lead">ทำเมื่ออาจารย์ประกาศจบเกม เขียนวิธีทำและคำตอบลงกระดาษ แล้วถ่ายรูปส่ง ทีมละ 1 ชุด</p>
+<ol class="num">
+<li>หัวกระดาษทุกแผ่น เขียนชื่อบริษัท ตลาด และกลุ่ม</li>
+<li>ตอบส่วนที่ 2 ถึง 4 ทุกข้อ เขียนเลขข้อกำกับ ข้อที่คำนวณให้แสดงวิธีทำทีละบรรทัด</li>
+<li>ถ่ายรูปทีละหน้าให้เห็นตัวหนังสือชัด แล้วกดส่งใบงานด้านล่าง</li>
+</ol>
+<h3>ส่วนที่ 1 บันทึกรายรอบ</h3>
+<div class="q"><p>ส่วนนี้ไม่ต้องเขียน ระบบดึงจากตารางในขั้นที่ 6 แนบไปให้เอง ถ้ายังไม่ครบ ให้กลับไป<a href="#s6">กรอกในขั้นที่ 6</a></p><div id="p1"></div></div>
+<h3>ส่วนที่ 2 คำนวณ (แสดงวิธีทำ)</h3>
+<div class="q"><p>2.1 ความยืดหยุ่นของอุปสงค์ทั้งตลาด (วิธีจุดกึ่งกลาง) เมื่อค่าส่งเปลี่ยนจาก 80 เป็น 60 บาท และรายรับรวมของทั้งตลาดเปลี่ยนไปอย่างไร</p></div>
+<div class="q"><p>2.2 ดัชนีการกระจุกตัว (Herfindahl-Hirschman Index: HHI) ของตลาดในรอบสุดท้าย จากส่วนแบ่งปริมาณพัสดุของแต่ละบริษัท</p></div>
+<div class="q"><p>2.3 ในรอบที่ขาดทุน บริษัทควรหยุดให้บริการในระยะสั้นหรือไม่ ให้เทียบค่าส่งกับต้นทุนผันแปรเฉลี่ย (Average Variable Cost: AVC)</p></div>
+<h3>ส่วนที่ 3 วิเคราะห์</h3>
+<div class="q"><p>3.1 ทำไมตลาดจึงไปจบที่ราคาที่เกิดขึ้น และถ้าทุกบริษัทตั้ง 80 บาทพร้อมกันจะได้กำไรต่างจากที่เกิดขึ้นจริงอย่างไร</p></div>
+<div class="q"><p>3.2 การแถลงข่าวได้ผลหรือไม่ เพราะอะไร และถ้าเกิดในโลกจริงจะผิดกฎหมายหรือไม่</p></div>
+<div class="q"><p>3.3 ข่าวด่วนที่เปลี่ยนต้นทุน เปลี่ยนแรงจูงใจของบริษัทอย่างไร</p></div>
+<div class="q"><p>3.4 ช่วงพีค 12.12 ถ้าคู่แข่งตั้ง 60 บาทสองบริษัท บริษัทของคุณตั้ง 80 บาทหรือ 60 บาทจะได้กำไรเท่าไร แสดงวิธีทำ แล้วอธิบายว่าช่วงพีคเปลี่ยนการตัดสินใจตั้งราคาอย่างไร</p></div>
+<h3>ส่วนที่ 4 ข้อเสนอถึงผู้บริหาร</h3>
+<div class="q"><p>เสนอ 1 กลยุทธ์ที่ทำให้บริษัทไม่ติดอยู่ในสงครามราคา โดยไม่ผิดกฎหมาย และระบุว่าใช้เนื้อหาบทใดสนับสนุน (5 ถึง 8 บรรทัด)</p></div>
+<h3>ส่งใบงาน</h3>
+<div class="conn" id="conn7"></div>
+<div class="acts"><label class="btn ghost pickb" for="wf">ถ่ายรูปหรือเลือกรูป</label><input type="file" id="wf" accept="image/*" multiple hidden></div>
+<div class="thumbs" id="wthumbs"></div>
+<div class="msg" id="mw"></div>
+<div class="acts"><button class="btn net" type="button" id="wsend">ส่งใบงาน</button><a class="btn line" id="go2" href="#s7" target="_blank" rel="noopener">เปิดแชตไลน์ OA เพื่อส่งรูป</a></div>
+<p class="lead lnote" style="font-size:15px">ถ้าส่งทางไลน์ ให้กดปุ่มด้านบนเพื่อส่งข้อความบอกชื่อทีมก่อน แล้วส่งรูปใบงานทุกหน้าในแชตเดียวกัน</p>
+</div></section>
+
+<footer style="padding:22px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px"><div class="wrap">เกมสงครามค่าส่ง: การแข่งขัน โครงสร้างตลาด และพฤติกรรมเชิงกลยุทธ์
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button type="button" id="wipe" style="font:500 14px 'IBM Plex Sans Thai',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid #d43b3b;background:transparent;color:#d43b3b;cursor:pointer">ล้างข้อมูลในเครื่องนี้</button><span id="wipest"></span></div>
+<p style="margin:8px 0 0">ใช้เมื่อเครื่องนี้เคยเล่นหรือทดสอบมาก่อน ข้อมูลทีม ราคาที่ส่ง ผลรายรอบ และใบงานจะถูกลบจากเครื่องนี้ ข้อความที่ส่งเข้าไลน์แล้วไม่หายไป</p></div></footer>
+
+<script>
+{
+const OA='https://line.me/R/oaMessage/%40287votth/?';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sw_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sw_'+k,JSON.stringify(v))}catch(e){}}};
+const ROLES=['ผู้บริหาร','นักวิเคราะห์','ผู้แถลงข่าว','ผู้บันทึก','ผู้ตรวจสอบ'];
+async function copy(text,btn){const t=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='คัดลอกแล้ว'}catch(e){btn.textContent='คัดลอกไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง'}setTimeout(()=>btn.textContent=t,1800)}
+
+/* hero trucks */
+$('trucks').innerHTML=[[160,92,'#ffffff'],[300,52,'#ffd36b'],[470,42,'#ff6b1a'],[610,30,'#9fb1ff']].map(([x,y,c])=>`<g transform="translate(${x-26},${y-30})"><rect x="0" y="6" width="34" height="22" rx="3" fill="${c}"/><path d="M34 12h10l8 8v8H34z" fill="${c}"/><circle cx="10" cy="30" r="5" fill="#0e1730"/><circle cx="42" cy="30" r="5" fill="#0e1730"/></g>`).join('');
+
+/* step navigation */
+const STEPS=[['s1','ลงทะเบียน'],['s2','สถานการณ์'],['s3','ลูกค้า'],['s4','แต่ละรอบ'],['s5','ส่งราคา'],['s6','จดผล'],['s7','ใบงาน']];
+function renderNav(){const reg=store.get('reg',{});$('nav').innerHTML=STEPS.map(([id,t],i)=>`<a href="#${id}" class="${i===0&&reg.sent?'done':''}"><i>${i===0&&reg.sent?'✓':i+1}</i>${t}</a>`).join('')}
+
+/* ---------- connection to the classroom system (Google Apps Script) ---------- */
+const DEV=store.get('dev','')||(()=>{const d=Math.random().toString(36).slice(2,10);store.set('dev',d);return d})();
+const qs=new URLSearchParams(location.search);
+let srv=store.get('srv',null);
+if(qs.get('s')&&qs.get('g')){
+  const n={s:qs.get('s'),g:qs.get('g')};
+  if(!srv||srv.g!==n.g){            /* a new game: clear last game's results on this phone, keep the team details */
+    const r=store.get('reg',null);if(r){r.sent=false;store.set('reg',r)}
+    ['log','send','memo','unlock'].forEach(k=>{try{localStorage.removeItem('sw_'+k)}catch(e){}});
+  }
+  srv=n;store.set('srv',srv);
+}
+/* course code comes from the QR link, e.g. c=LOG6002 */
+if(qs.get('c'))store.set('course',qs.get('c').slice(0,30));
+{const c=store.get('course','');$('ctag').textContent=c?c+' เกมในห้องเรียน':'เกมในห้องเรียน'}
+const API=srv?(/^https?:/.test(srv.s)?srv.s:`https://script.google.com/macros/s/${srv.s}/exec`):null;
+let lineMode=!API, busy=false;
+async function call(body,ms=15000){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(API,body?{method:'POST',body:JSON.stringify(body),signal:ac.signal}:{signal:ac.signal});return await r.json()}
+  finally{clearTimeout(t)}
+}
+/* read numbers typed in many ways: Thai digits, commas, a long minus sign, units */
+function num(v){const s=String(v??'').trim().replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/[\u2212\u2013\u2014]/g,'-').replace(/[,\s]/g,'').replace(/บาท|ชิ้น/g,'');return /^-?\d+$/.test(s)?parseInt(s,10):null}
+function renderConn(){
+  const on=API&&!lineMode;
+  const btn={conn1:'ส่งรายชื่อ',conn5:'ส่งราคา',conn7:'ส่งใบงาน'};
+  ['conn1','conn5','conn7'].forEach(id=>{
+    $(id).textContent=!API?'ยังไม่ได้เชื่อมกับห้องเรียน ให้สแกน QR บนจอของอาจารย์ ถ้าสแกนไม่ได้ ใช้ปุ่มส่งเข้าไลน์ OA แทน'
+      :lineMode?'ส่งเข้าระบบไม่ได้ชั่วคราว กดส่งอีกครั้ง หรือใช้ปุ่มส่งเข้าไลน์ OA แทน'
+      :`เชื่อมกับห้องเรียนแล้ว กดปุ่ม ${btn[id]} ด้านล่าง ข้อมูลขึ้นจอของอาจารย์ทันที`;
+    $(id).className='conn '+(on?'on':'off')});
+  $('connbar').innerHTML=`<span class="dot ${on?'on':'off'}"></span>${on?'เชื่อมกับห้องเรียนแล้ว':!API?'ยังไม่ได้เชื่อมกับห้องเรียน ส่งทางไลน์ OA':'ส่งเข้าระบบไม่ได้ชั่วคราว'}`;
+  $('rnet').hidden=$('pnet').hidden=$('wsend').hidden=!API;
+  $('rgo').hidden=$('go').hidden=$('go2').hidden=!!on;
+  $('rcp').hidden=$('cp').hidden=!!on;
+  document.querySelectorAll('.lnote').forEach(x=>x.hidden=!!on);
+  $('rdl').hidden=!!on;
+}
+
+/* ---------- step 1: team registration ---------- */
+let reg=store.get('reg',{mk:'',gp:'',tn:'',mem:[{},{},{},{}],sent:false});
+if(!Array.isArray(reg.mem)||!reg.mem.length)reg.mem=[{},{},{},{}];
+function gpOptions(){const mk=$('mk').value;const list=mk==='B'?[5,6,7,8]:mk==='A'?[1,2,3,4]:[1,2,3,4,5,6,7,8];
+  $('gp').innerHTML='<option value="">เลือก</option>'+list.map(n=>`<option value="${n}">กลุ่ม ${n}</option>`).join('');if(list.includes(+reg.gp))$('gp').value=reg.gp;else reg.gp=''}
+$('mk').value=reg.mk;gpOptions();$('tn').value=reg.tn||'';
+function renderMem(){
+  $('mem').innerHTML=reg.mem.map((m,i)=>`<div class="mrow"><div class="no">คนที่ ${i+1}${reg.mem.length>1?`<button type="button" data-del="${i}">ลบ</button>`:''}</div>
+<label class="full">รหัสนักศึกษา<input data-i="${i}" data-k="id" value="${esc(m.id)}" inputmode="numeric" autocomplete="off"></label>
+<label>ชื่อ<input data-i="${i}" data-k="fn" value="${esc(m.fn)}" autocomplete="off"></label>
+<label>นามสกุล<input data-i="${i}" data-k="ln" value="${esc(m.ln)}" autocomplete="off"></label>
+<label class="full">บทบาท<select data-i="${i}" data-k="role"><option value="">เลือก</option>${ROLES.map(r=>`<option ${m.role===r?'selected':''}>${r}</option>`).join('')}</select></label></div>`).join('');
+  $('addm').hidden=reg.mem.length>=6;
+}
+function saveReg(){reg.sent=false;store.set('reg',reg);updReg();renderNav();updWho()}
+$('mk').addEventListener('change',()=>{reg.mk=$('mk').value;gpOptions();saveReg()});
+$('gp').addEventListener('change',()=>{reg.gp=$('gp').value;saveReg()});
+$('tn').addEventListener('input',()=>{reg.tn=$('tn').value.trim();saveReg()});
+$('mem').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==null)return;reg.mem[+t.dataset.i][t.dataset.k]=t.dataset.k==='role'?t.value:t.value.trim();saveReg()});
+$('mem').addEventListener('change',e=>{const t=e.target;if(t.dataset.k==='role'){reg.mem[+t.dataset.i].role=t.value;saveReg()}});
+$('mem').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;reg.mem.splice(+b.dataset.del,1);renderMem();saveReg()});
+$('addm').onclick=()=>{reg.mem.push({});renderMem();saveReg()};
+const filled=()=>reg.mem.filter(m=>m.id||m.fn||m.ln);
+function regMsg(){return `ลงทะเบียนทีม\nตลาด ${reg.mk||'-'} กลุ่ม ${reg.gp||'-'}\nบริษัท: ${reg.tn||'-'}\nสมาชิก\n`+filled().map((m,i)=>`${i+1}. ${m.id||'-'} ${m.fn||''} ${m.ln||''} (${m.role||'ยังไม่ระบุบทบาท'})`).join('\n')}
+function regProblems(){
+  const p=[];if(!reg.mk)p.push('เลือกตลาด');if(!reg.gp)p.push('เลือกกลุ่ม');if(!reg.tn)p.push('ตั้งชื่อบริษัท');
+  const f=filled();if(!f.length)p.push('กรอกสมาชิกอย่างน้อย 1 คน');
+  if(f.some(m=>!m.id||!m.fn||!m.ln))p.push('กรอกรหัส ชื่อ และนามสกุลให้ครบทุกคน');
+  if(f.some(m=>m.id&&!/^\d+$/.test(m.id)))p.push('รหัสนักศึกษาใช้เฉพาะตัวเลข');
+  if(f.some(m=>!m.role))p.push('เลือกบทบาทให้ทุกคน');
+  if(f.length&&!f.some(m=>m.role==='ผู้บันทึก'))p.push('ต้องมีผู้บันทึกอย่างน้อย 1 คน');
+  return p;
+}
+function updReg(){$('rgo').href=OA+encodeURIComponent(regMsg());const p=regProblems();$('rw').className='msg '+(reg.sent?'good':'warn');$('rw').textContent=reg.sent?'ส่งรายชื่อแล้ว ถ้าแก้ข้อมูล ให้กดส่งใหม่อีกครั้ง':p.length?'ยังขาด: '+p.join(', '):''}
+$('rgo').addEventListener('click',e=>{const p=regProblems();if(p.length){e.preventDefault();$('rw').className='msg warn';$('rw').textContent='ยังส่งไม่ได้: '+p.join(', ');return}
+  setTimeout(()=>{reg.sent=true;store.set('reg',reg);updReg();renderNav();updWho()},800)});
+$('rcp').onclick=()=>copy(regMsg(),$('rcp'));
+$('rnet').onclick=async()=>{
+  if(busy)return;const p=regProblems();
+  if(p.length){$('rw').className='msg warn';$('rw').textContent='ยังส่งไม่ได้: '+p.join(', ');return}
+  busy=true;$('rnet').disabled=true;$('rnet').textContent='กำลังส่ง...';
+  try{
+    const r=await call({t:'reg',g:srv.g,mk:reg.mk,gp:+reg.gp,tn:reg.tn,mem:filled(),dev:DEV});
+    lineMode=false;renderConn();
+    if(r.ok){reg.sent=true;store.set('reg',reg);updReg();renderNav();updWho();$('rw').textContent='ส่งรายชื่อแล้ว ชื่อบริษัทจะขึ้นบนจอของอาจารย์ ถ้าแก้ข้อมูล ให้กดส่งใหม่'}
+    else{$('rw').className='msg warn';$('rw').textContent='ระบบไม่รับ: '+r.msg}
+  }catch(e){lineMode=true;renderConn();$('rw').className='msg warn';$('rw').textContent='ส่งเข้าระบบไม่ได้ อินเทอร์เน็ตอาจหลุด ลองกดส่งอีกครั้ง หรือกดส่งเข้าไลน์ OA แทน'}
+  finally{busy=false;$('rnet').disabled=false;$('rnet').textContent='ส่งรายชื่อ'}
+};
+renderMem();updReg();renderNav();
+
+/* ---------- step 5: send price ---------- */
+let price=null,armed=false;
+const sv=store.get('send',{});if(sv.rd)$('rd').value=sv.rd;
+function teamLine(){return reg.mk&&reg.gp?`ตลาด ${reg.mk} กลุ่ม ${reg.gp}${reg.tn?' บริษัท '+reg.tn:''}`:''}
+function updWho(){const t=teamLine();$('who').textContent=t?'ส่งในนาม '+t:'ยังไม่ได้ลงทะเบียนทีม ให้ทำขั้นที่ 1 ก่อน';upd()}
+function setPrice(p){price=p;$('p80').setAttribute('aria-pressed',p===80);$('p60').setAttribute('aria-pressed',p===60);upd()}
+$('p80').onclick=()=>setPrice(80);$('p60').onclick=()=>setPrice(60);
+const missing=()=>{const m=[];if($('pr').value==='')m.push('การคาดการณ์คู่แข่ง');if(num($('eq').value)===null)m.push($('eq').value.trim()?'ปริมาณที่คาด (พิมพ์เป็นตัวเลข)':'ปริมาณที่คาด');if(num($('ep').value)===null)m.push($('ep').value.trim()?'กำไรที่คาด (พิมพ์เป็นตัวเลข)':'กำไรที่คาด');return m};
+function msg(){return `${teamLine()||'ยังไม่ลงทะเบียน'} รอบ ${API&&!lineMode?'ตามจอ':$('rd').value}\nคาดว่าคู่แข่งตั้ง 60: ${$('pr').value===''?'-':$('pr').value} บริษัท\nค่าส่ง: ${price??'-'}\nปริมาณที่คาด: ${num($('eq').value)===null?'-':fmt(num($('eq').value))} ชิ้น\nกำไรที่คาด: ${num($('ep').value)===null?'-':fmt(num($('ep').value))} บาท`}
+function upd(){
+  armed=false;const m=msg();$('pv').textContent=m;$('go').href=OA+encodeURIComponent(m);
+  const miss=missing();$('wn').className='msg warn';
+  $('wn').textContent=!teamLine()?'ลงทะเบียนทีมในขั้นที่ 1 ก่อน':price==null?'เลือกค่าส่ง 80 หรือ 60':miss.length?'ยังขาด: '+miss.join(', '):'';
+  store.set('send',{rd:$('rd').value});
+}
+['rd','pr','eq','ep'].forEach(i=>$(i).addEventListener('input',upd));
+$('go').addEventListener('click',e=>{
+  if(!teamLine()){e.preventDefault();$('wn').textContent='ลงทะเบียนทีมในขั้นที่ 1 ก่อน แล้วกดส่งอีกครั้ง';$('s1').scrollIntoView({behavior:'smooth'});return}
+  if(price==null){e.preventDefault();$('wn').textContent='เลือกค่าส่ง 80 หรือ 60 ก่อน แล้วกดส่งอีกครั้ง';$('p80').scrollIntoView({block:'center',behavior:'smooth'});return}
+  const miss=missing();if(miss.length){e.preventDefault();$('wn').textContent='ยังส่งไม่ได้ ต้องกรอก: '+miss.join(', ')+' ทุกทีมต้องคำนวณก่อนส่ง';return}
+  const r=+$('rd').value||1,log=store.get('log',[]);while(log.length<r)log.push({});
+  Object.assign(log[r-1],{pr:$('pr').value,p:price,ep:String(num($('ep').value))});store.set('log',log);renderLog();
+  setTimeout(()=>{$('rd').value=r+1;$('pr').value='';$('eq').value='';$('ep').value='';setPrice(null);$('wn').className='msg good';$('wn').textContent='ส่งรอบ '+r+' แล้ว รอเปิดผล แล้วไปจดผลในขั้นที่ 6'},800);
+});
+$('cp').onclick=()=>copy(msg(),$('cp'));
+$('pnet').onclick=async()=>{
+  if(busy)return;const w=$('wn');w.className='msg warn';
+  if(!teamLine()){w.textContent='ลงทะเบียนทีมในขั้นที่ 1 ก่อน';$('s1').scrollIntoView({behavior:'smooth'});return}
+  if(!reg.sent){w.textContent='กดส่งรายชื่อในขั้นที่ 1 ก่อน แล้วค่อยส่งราคา';$('s1').scrollIntoView({behavior:'smooth'});return}
+  if(price==null){w.textContent='เลือกค่าส่ง 80 หรือ 60 ก่อน';return}
+  const miss=missing();if(miss.length){w.textContent='ยังส่งไม่ได้ ต้องกรอก: '+miss.join(', ')+' ทุกทีมต้องคำนวณก่อนส่ง';return}
+  busy=true;$('pnet').disabled=true;$('pnet').textContent='กำลังส่ง...';
+  const body={t:'price',g:srv.g,mk:reg.mk,gp:+reg.gp,tn:reg.tn,round:'now',p:price,pr:+$('pr').value,eq:num($('eq').value),ep:num($('ep').value),dev:DEV};
+  try{
+    const r=await call(body);lineMode=false;renderConn();
+    if(r.round)$('rd').value=r.round;
+    if(r.ok){
+      const log=store.get('log',[]);while(log.length<r.round)log.push({});
+      Object.assign(log[r.round-1],{pr:String(body.pr),p:price,ep:String(body.ep)});store.set('log',log);renderLog();
+      w.className='msg good';w.textContent=r.msg+' ถ้าต้องการแก้ ส่งใหม่ได้ก่อนอาจารย์เปิดผล แล้วไปจดผลในขั้นที่ 6 หลังเปิดผล';
+    }else w.textContent='ระบบไม่รับ: '+r.msg;
+  }catch(e){lineMode=true;renderConn();w.textContent='ส่งเข้าระบบไม่ได้ อินเทอร์เน็ตอาจหลุด ลองกดส่งอีกครั้ง หรือส่งเข้าไลน์ OA แทน โดยใส่รอบที่ตามจอ'}
+  finally{busy=false;$('pnet').disabled=false;$('pnet').textContent='ส่งราคา'}
+};
+renderConn();
+updWho();
+
+/* ---------- step 6: log ---------- */
+function renderP1(){
+  const el=$('p1');if(!el)return;const log=store.get('log',[]).filter(r=>r.p||r.ap||r.ep||r.why);
+  el.innerHTML=log.length?log.map((r,i)=>`<div><b>รอบ ${i+1}</b>: คาดบริษัทอื่นตั้ง 60 ${esc(r.pr||'-')} บริษัท, จริง ${r.ar?esc(r.ar):'<span class="miss">ยังไม่กรอก</span>'} บริษัท, ค่าส่ง ${esc(r.p||'-')}, กำไรที่คาด ${esc(r.ep||'-')}, กำไรจริง ${r.ap?esc(r.ap):'<span class="miss">ยังไม่กรอก</span>'}, เหตุผล ${r.why?esc(r.why):'<span class="miss">ยังไม่กรอก</span>'}</div>`).join(''):'<div class="miss">ยังไม่มีข้อมูลรอบใด</div>';
+}
+function total(log){return log.reduce((a,r)=>a+(+String(r.ap??'').replace(/,/g,'')||0),0)}
+function renderLog(){
+  const log=store.get('log',[]);const n=Math.max(log.length,3);while(log.length<n)log.push({});
+  $('lg').innerHTML=log.map((r,i)=>`<tr><td class="n">${i+1}</td>${['pr','ar','p','ep','ap','why'].map(k=>`<td><input data-i="${i}" data-k="${k}" value="${esc(r[k])}" ${k==='why'?'':'inputmode="numeric"'} aria-label="รอบ ${i+1}"></td>`).join('')}</tr>`).join('');
+  $('cum').textContent=log.some(r=>r.ap)?`กำไรสะสมของทีม ${fmt(total(log))} บาท`:'';renderP1();
+}
+$('lg').addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const log=store.get('log',[]);while(log.length<=+t.dataset.i)log.push({});log[t.dataset.i][t.dataset.k]=t.value;store.set('log',log);renderP1();if(typeof updMemo==='function')updMemo();$('cum').textContent=log.some(r=>r.ap)?`กำไรสะสมของทีม ${fmt(total(log))} บาท`:''});
+$('addr').onclick=()=>{const log=store.get('log',[]);while(log.length<3)log.push({});log.push({});store.set('log',log);renderLog()};
+renderLog();
+
+/* ---------- step 7: worksheet photos ---------- */
+function part1(){const log=store.get('log',[]).filter(r=>r.p||r.ap);return log.map((r,i)=>`รอบ ${i+1}: คาดบริษัทอื่นตั้ง 60 ${r.pr||'-'} ราย, จริง ${r.ar||'-'} ราย, ค่าส่ง ${r.p||'-'}, กำไรคาด ${r.ep||'-'}, กำไรจริง ${r.ap||'-'}, เหตุผล ${r.why||'-'}`).join('\n')||'-'}
+function updMemo(){$('go2').href=OA+encodeURIComponent(`ส่งใบงาน\n${teamLine()||'ยังไม่ลงทะเบียน'}\nส่วนที่ 1 บันทึกรายรอบ\n${part1()}\n(ส่งรูปใบงานต่อจากข้อความนี้)`)}
+let wfiles=[];
+function renderThumbs(){
+  $('wthumbs').innerHTML=wfiles.map((w,i)=>`<div class="th ${w.err?'fail':''}"><img src="${w.url}" alt="รูปใบงาน ${i+1}">${w.sent?'':`<button type="button" data-rm="${i}" aria-label="ลบรูป ${i+1}">×</button>`}${w.sent?'<span>ส่งแล้ว</span>':w.err?'<span>ส่งไม่สำเร็จ</span>':''}</div>`).join('');
+}
+$('wf').addEventListener('change',()=>{
+  const add=[...$('wf').files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name));
+  wfiles=wfiles.concat(add.map(f=>({f,url:URL.createObjectURL(f),sent:false}))).slice(0,12);$('wf').value='';renderThumbs();
+  $('mw').className='msg';$('mw').textContent=wfiles.length?`เลือกแล้ว ${wfiles.length} รูป ตรวจว่าเห็นตัวหนังสือชัด แล้วกดส่งใบงาน`:'';
+});
+$('wthumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm;URL.revokeObjectURL(wfiles[i].url);wfiles.splice(i,1);renderThumbs();const n=wfiles.filter(x=>!x.sent).length;$('mw').className='msg';$('mw').textContent=n?`รอส่ง ${n} รูป ตรวจว่าเห็นตัวหนังสือชัด แล้วกดส่งใบงาน`:''});
+/* shrink a photo so it uploads fast but handwriting stays readable */
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  c.toBlob(b=>res(b&&b.size?b:f),'image/jpeg',0.8)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(blob)});
+$('wsend').onclick=async()=>{
+  if(busy)return;const w=$('mw');w.className='msg warn';
+  if(!teamLine()){w.textContent='ลงทะเบียนทีมในขั้นที่ 1 ก่อน';$('s1').scrollIntoView({behavior:'smooth'});return}
+  const todo=wfiles.filter(x=>!x.sent);
+  if(!todo.length){w.textContent=wfiles.length?'ส่งครบทุกรูปแล้ว ถ้าจะเพิ่ม ให้เลือกรูปเพิ่มแล้วกดส่งอีกครั้ง':'ยังไม่ได้เลือกรูปใบงาน';return}
+  busy=true;$('wsend').disabled=true;let done=0,first=!wfiles.some(x=>x.sent);
+  try{
+    for(const x of todo){
+      $('wsend').textContent=`กำลังส่งรูป ${done+1} จาก ${todo.length}`;
+      const blob=await shrink(x.f);const img=await b64(blob);
+      const no=wfiles.indexOf(x)+1;
+      const r=await call({t:'work',g:srv.g,mk:reg.mk,gp:+reg.gp,tn:reg.tn,dev:DEV,no,type:blob.type||'image/jpeg',img,note:first?part1():''},90000);
+      first=false;if(lineMode){lineMode=false;renderConn()}
+      if(!r.ok){x.err=true;renderThumbs();w.textContent='ระบบไม่รับรูปที่ '+no+': '+r.msg;return}
+      x.sent=true;x.err=false;done++;renderThumbs();
+    }
+    w.className='msg good';w.textContent=`ส่งใบงานแล้ว ${wfiles.filter(x=>x.sent).length} รูป ถ้าส่งขาด เลือกรูปเพิ่มแล้วกดส่งอีกครั้ง`;
+  }catch(e){todo.forEach(x=>{if(!x.sent)x.err=true});renderThumbs();lineMode=true;renderConn();
+    w.textContent=`ส่งได้ ${done} รูป ที่เหลือส่งไม่ได้ อินเทอร์เน็ตอาจหลุด กดส่งใบงานอีกครั้ง ระบบจะส่งเฉพาะรูปที่ยังไม่ได้ส่ง หรือส่งเข้าไลน์ OA แทน`}
+  finally{busy=false;$('wsend').disabled=false;$('wsend').textContent='ส่งใบงาน'}
+};
+updMemo();
+}
+
+{let armed=0,tm;const w=document.getElementById('wipe'),st=document.getElementById('wipest');
+w.onclick=()=>{if(!armed){armed=1;w.textContent='กดอีกครั้งเพื่อยืนยันการล้าง';st.textContent='';clearTimeout(tm);tm=setTimeout(()=>{armed=0;w.textContent='ล้างข้อมูลในเครื่องนี้'},5000);return}
+try{Object.keys(localStorage).filter(k=>k.startsWith('sw_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+location.hash='';location.reload()}}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
